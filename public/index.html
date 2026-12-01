@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e4d3b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calendario de Adviento</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/entrada.css">
+  <script type="module" src="/js/entrada.js"></script>
+</head>
+<body class="gate">
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <main class="gate__card">
+    <img class="gate__pic" src="/img/decor/snoopy-santa.png" alt="">
+    <p class="eyebrow">Calendario de Adviento</p>
+    <h1>¿Quién eres?</h1>
+
+    <div class="gate__choices" id="choices">
+      <a class="who who--monita" href="/calendario">
+        <img src="/img/decor/pooh-arbol.jpg" alt="">
+        <span>Monita</span>
+      </a>
+      <button type="button" class="who who--bambi" id="bambi-btn" aria-expanded="false" aria-controls="bambi-form">
+        <img src="/img/decor/snoopy-casita.jpg" alt="">
+        <span>Bambi</span>
+      </button>
+    </div>
+
+    <form class="gate__form" id="bambi-form" hidden>
+      <label class="field">
+        <span>Contraseña de Bambi</span>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn btn--primary" id="enter-btn">Entrar al panel</button>
+      <p class="form-error" id="gate-error" role="alert"></p>
+    </form>
+  </main>
+</body>
+</html>

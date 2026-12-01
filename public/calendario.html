@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e4d3b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Adviento">
+  <meta name="description" content="Un calendario de Adviento hecho con cariño.">
+  <title>Calendario de Adviento</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/calendar.css">
+  <script type="module" src="/js/calendar.js"></script>
+</head>
+<body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Para ti, con todo mi cariño</p>
+      <h1>Calendario de Adviento</h1>
+      <p class="lead">Cada mañana se abre una nueva puerta, hasta Navidad.</p>
+      <div class="stickers" aria-hidden="true">
+        <img class="sticker sticker--card sticker--left" src="/img/decor/pooh-luces.jpg" alt="">
+        <img class="sticker sticker--cut sticker--center" src="/img/decor/snoopy-santa.png" alt="">
+        <img class="sticker sticker--card sticker--right" src="/img/decor/pooh-arbol.jpg" alt="">
+      </div>
+      <div class="garland" aria-hidden="true"></div>
+    </header>
+
+    <p class="status" id="status" aria-live="polite">Cargando el calendario…</p>
+
+    <section class="grid" id="grid" aria-label="Puertas del calendario"></section>
+
+    <div class="decor-row" aria-hidden="true">
+      <img class="sticker sticker--card sticker--left" src="/img/decor/pooh-galletas.jpg" alt="" loading="lazy">
+      <img class="sticker sticker--card sticker--right" src="/img/decor/snoopy-casita.jpg" alt="" loading="lazy">
+    </div>
+
+    <p class="footnote">Las puertas se abren a medianoche, hora de Colombia.</p>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__backdrop"></div>
+    <article class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <header class="sheet__top">
+        <span class="sheet__num" id="sheet-num"></span>
+        <img class="sheet__deco" id="sheet-deco" alt="" hidden>
+        <button type="button" class="sheet__close" id="sheet-close" aria-label="Cerrar">✕</button>
+      </header>
+      <h2 class="sheet__title" id="sheet-title"></h2>
+      <p class="sheet__desc" id="sheet-desc" hidden></p>
+      <div id="sheet-body"></div>
+      <div class="sheet__back">
+        <button type="button" class="btn btn--primary" id="sheet-back">← Volver al calendario</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

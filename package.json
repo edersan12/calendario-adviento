@@ -1,0 +1,15 @@
+{
+  "name": "calendario-adviento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calendario de Adviento digital con desbloqueo por fecha (America/Bogota) y panel privado.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

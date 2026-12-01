@@ -1,0 +1,8 @@
+Las ilustraciones de Snoopy y Winnie the Pooh ahora viven en /img/decor/:
+
+  snoopy-santa.png, snoopy-casita.jpg
+  pooh-luces.jpg, pooh-arbol.jpg, pooh-galletas.jpg
+
+Se usan en la portada, en cada puerta abierta y al final del calendario.
+Para cambiarlas, reemplaza los archivos conservando los nombres (o edita
+la lista DECOR en js/calendar.js y las etiquetas <img> en index.html).

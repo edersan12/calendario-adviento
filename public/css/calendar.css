@@ -1,0 +1,524 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Portada ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 20px 42px;
+  border-radius: 28px;
+  text-align: center;
+  color: var(--cream);
+  background: radial-gradient(120% 90% at 50% 0%, #2f6b53 0%, var(--pine) 48%, var(--pine-deep) 100%);
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: radial-gradient(circle at 13px 0, var(--snow) 13px, transparent 14px) 0 0 / 26px 14px repeat-x;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold-soft);
+}
+
+.hero h1 {
+  margin: 0.1rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  line-height: 1.05;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.lead {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e9f3ec;
+}
+
+.characters {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.characters:empty {
+  display: none;
+}
+
+.characters img {
+  height: 92px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.garland {
+  position: relative;
+  max-width: 300px;
+  height: 16px;
+  margin: 16px auto 0;
+  background-image: radial-gradient(circle, var(--red) 0 4px, transparent 4.8px),
+    radial-gradient(circle, var(--gold) 0 4px, transparent 4.8px);
+  background-size: 28px 16px;
+  background-position: 0 0, 14px 0;
+  background-repeat: repeat-x;
+}
+
+.garland::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Estado ---------- */
+
+.status {
+  min-height: 1.6em;
+  margin: 20px 4px 14px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.status__big {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--red);
+}
+
+/* ---------- Casillas ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.door {
+  --accent: var(--red);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--snow) 0%, var(--cream) 100%);
+  box-shadow: inset 0 0 0 2px rgba(214, 168, 79, 0.45), inset 0 7px 0 var(--accent), var(--shadow-soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, filter 0.25s ease;
+  animation: doorIn 0.6s var(--ease-out) var(--delay, 0ms) both;
+}
+
+.door:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .door--open:hover {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+
+.door__num {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.6vw, 1.3rem);
+  line-height: 1;
+  color: var(--pine);
+}
+
+.door__icon {
+  width: 50%;
+  max-width: 60px;
+  margin-top: 6px;
+}
+
+.door__badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.door__lock {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(18, 49, 38, 0.78);
+  color: var(--cream);
+}
+
+.door__lock svg {
+  width: 14px;
+  height: 14px;
+}
+
+.door--locked {
+  filter: saturate(0.4);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.door--today {
+  animation: doorIn 0.6s var(--ease-out) var(--delay, 0ms) both, glow 2.4s ease-in-out 0.8s infinite;
+}
+
+.door--shake {
+  animation: shake 0.45s ease;
+}
+
+.door--shake .door__lock {
+  background: var(--red);
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px var(--gold), inset 0 7px 0 var(--accent), 0 0 0 4px rgba(214, 168, 79, 0.3), 0 0 14px rgba(214, 168, 79, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px var(--gold), inset 0 7px 0 var(--accent), 0 0 0 6px rgba(214, 168, 79, 0.2), 0 0 30px rgba(214, 168, 79, 0.8);
+  }
+}
+
+.footnote {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Hoja de la puerta abierta ---------- */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 49, 38, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sheet__card {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 18px 22px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, var(--snow), var(--cream));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.sheet.is-open .sheet__card {
+  transform: none;
+}
+
+.sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheet__num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.sheet__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pine);
+  color: var(--cream);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.sheet__title {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--pine-deep);
+  animation: fadeUp 0.5s ease both;
+}
+
+.sheet__desc {
+  margin: 0 0 14px;
+  font-family: var(--font-text);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  animation: fadeUp 0.5s ease 0.08s both;
+}
+
+.note {
+  margin: 12px 0;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border-left: 5px solid var(--accent, var(--red));
+  background: var(--snow);
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.5s ease both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.note h3 {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.note p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note--message {
+  --accent: var(--pink);
+  background: linear-gradient(160deg, #fffdfb, #fdeef1);
+}
+
+.note--message p {
+  font-family: var(--font-text);
+  font-size: 1.08rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.linkbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery figure.is-video {
+  grid-column: 1 / -1;
+}
+
+.gallery img,
+.gallery video {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--mint);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.sheet__loading {
+  padding: 48px 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--pine);
+}
+
+.sheet__back {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.empty-note {
+  margin: 16px 0;
+  text-align: center;
+  font-family: var(--font-text);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- Ilustraciones decorativas ---------- */
+
+.stickers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 6px;
+}
+
+.sticker {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.sticker--card {
+  width: min(24vw, 112px);
+  aspect-ratio: 1 / 1;
+  padding: 4px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+
+.sticker--left { transform: rotate(-5deg); }
+.sticker--right { transform: rotate(5deg); }
+
+.sticker--cut {
+  width: min(30vw, 120px);
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.sticker--center {
+  margin-bottom: 4px;
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+.decor-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.decor-row .sticker--card {
+  width: min(38vw, 170px);
+  box-shadow: var(--shadow);
+  border: 3px solid var(--gold-soft);
+}
+
+.sheet__deco {
+  width: 74px;
+  height: 74px;
+  margin-left: auto;
+  margin-right: 4px;
+  padding: 3px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  transform: rotate(5deg);
+}
