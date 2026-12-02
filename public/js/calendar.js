@@ -1,5 +1,6 @@
 import { accentFor, decorSvg, LOCK_SVG } from './icons.js';
 import { startSnow } from './snow.js';
+import { DIA_DEL_JUEGO, juegoGanado, montarJuego } from './juego.js';
 
 // La app nunca decide si una puerta está abierta usando la hora del teléfono.
 // Siempre pregunta al servidor, que usa la hora de Bogotá.
@@ -29,6 +30,7 @@ let calendar = null;
 let lastSignature = '';
 let current = null; // { day, fromPush } cuando hay una puerta abierta
 let lastFocus = null;
+let stopGame = null; // detiene el juego del día 2 si se cierra la puerta
 let toastTimer = 0;
 let hideTimer = 0;
 
@@ -200,6 +202,8 @@ function closeSheet({ fromPopstate = false } = {}) {
   }
 
   current = null;
+  stopGame?.();
+  stopGame = null;
   sheet.classList.remove('is-open');
   clearTimeout(hideTimer);
   hideTimer = setTimeout(() => {
@@ -217,6 +221,8 @@ function onPopState(event) {
 
 function showSheet(day) {
   clearTimeout(hideTimer);
+  stopGame?.();
+  stopGame = null;
   sheetNum.textContent = `Día ${day}`;
   sheetDeco.src = DECOR[(day - 1) % DECOR.length];
   sheetDeco.hidden = false;
@@ -233,8 +239,22 @@ function showSheet(day) {
   });
 }
 
-function renderDay(day) {
+function renderDay(day, { sinJuego = false } = {}) {
   sheetNum.textContent = `Día ${day.day}`;
+
+  // El día 2 primero pide ganar el juego; después se muestra el contenido normal.
+  if (day.day === DIA_DEL_JUEGO && !sinJuego && !juegoGanado()) {
+    sheetTitle.textContent = 'El juego del día 2';
+    sheetDesc.textContent = 'Gana las tres pruebas para abrir tu poema.';
+    sheetDesc.hidden = false;
+    const zona = document.createElement('div');
+    sheetBody.replaceChildren(zona);
+    stopGame?.();
+    stopGame = montarJuego(zona, { alGanar: () => { stopGame = null; renderDay(day, { sinJuego: true }); } });
+    sheetCard.scrollTop = 0;
+    return;
+  }
+
   sheetTitle.textContent = day.title;
   sheetDesc.textContent = day.description;
   sheetDesc.hidden = !day.description;
